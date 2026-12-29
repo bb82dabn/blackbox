@@ -24,7 +24,7 @@ import (
 	"github.com/bb82dabn/blackbox/internal/secure"
 )
 
-const version = "0.1.0"
+const version = "0.1.0-beta.1"
 
 type identity struct {
 	InstallationID string `json:"installation_id"`

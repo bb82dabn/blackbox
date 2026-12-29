@@ -2,7 +2,7 @@ name: Release build
 
 # Builds multi-architecture images and binaries. Images are NOT pushed unless
 # the workflow is manually dispatched with push=true and the repository has
-# packages:write permission configured. Nothing is published automatically.
+# packages:write permission configured. Prerelease publication requires a separate explicit choice.
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +17,11 @@ on:
       version:
         description: "Version tag (e.g. v0.1.0)"
         required: true
-        default: "v0.1.0"
+        default: "v0.1.0-beta.1"
+      prerelease:
+        description: "Publish Linux binaries as a GitHub prerelease after CI passes"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,12 +56,70 @@ jobs:
             CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath -ldflags="-s -w" -o dist/blackbox-linux-$arch ./cmd/blackbox
             CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath -ldflags="-s -w" -o dist/blackbox-recorder-linux-$arch ./cmd/blackbox-recorder
           done
+      - name: Verify builds and package downloads
+        run: |
+          set -eu
+          cd dist
+          ./blackbox-linux-amd64 version
+          for arch in amd64 arm64; do
+            mkdir -p "linux-$arch"
+            cp "blackbox-linux-$arch" "linux-$arch/blackbox"
+            cp "blackbox-recorder-linux-$arch" "linux-$arch/blackbox-recorder"
+            cp ../LICENSE ../README.md "linux-$arch/"
+            tar -czf "blackbox-linux-$arch.tar.gz" "linux-$arch"
+            tar -tzf "blackbox-linux-$arch.tar.gz"
+          done
+          sha256sum *.tar.gz > SHA256SUMS
+          sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: blackbox-binaries
-          path: dist/*
+          path: |
+            dist/blackbox-linux-*
+            dist/blackbox-recorder-linux-*
+            dist/SHA256SUMS
+
+  prerelease:
+    needs: binaries
+    if: inputs.prerelease && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: blackbox-binaries
+          path: dist
+      - name: Require green CI on this exact commit and publish archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]]
+          grep -Fqx "const version = \"${VERSION#v}\"" cmd/blackbox/main.go
+          grep -Fqx "const version = \"${VERSION#v}\"" cmd/blackbox-recorder/main.go
+          run=$(gh run list --workflow ci.yml --event push --commit "$GITHUB_SHA" --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$run"
+          while true; do
+            result=$(gh run view "$run" --json status,conclusion --jq 'if .status == "completed" then .conclusion else "waiting" end')
+            case "$result" in
+              success) break ;;
+              waiting) sleep 15 ;;
+              *) echo "CI failed ($result)"; exit 1 ;;
+            esac
+          done
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$VERSION" dist/*.tar.gz dist/SHA256SUMS --target "$GITHUB_SHA" \
+            --prerelease --title "BlackBox $VERSION — Rewind your server" --notes-file docs/BETA.md
 
   image:
+    if: ${{ !inputs.prerelease || inputs.push == 'true' }}
     name: Multi-arch container image
     runs-on: ubuntu-latest
     steps:

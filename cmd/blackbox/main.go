@@ -26,7 +26,7 @@ import (
 	"github.com/bb82dabn/blackbox/internal/store"
 )
 
-const version = "0.1.0"
+const version = "0.1.0-beta.1"
 
 func main() {
 	args := os.Args[1:]
