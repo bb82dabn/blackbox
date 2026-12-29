@@ -1,11 +1,10 @@
-# BLACKBOX
-## Rewind your server.
+# BlackBox — Self-hosted Linux server monitoring and incident replay
 
-**Find out what happened at 3:47 AM without spending your morning digging through logs.**
+**Rewind your server.** What spiked the CPU at 3:47 AM? Which process was using the most memory just before your site went down?
 
-BlackBox is a self-hosted, local-first **server flight recorder**. It continuously records Linux system activity, process snapshots, containers, services, logs and changes; reconstructs incidents; and lets you scrub through history like a video timeline to understand *why* something went wrong.
+BlackBox is a **server flight recorder** for Linux. Scrub through a timeline of CPU, memory, disk I/O and network activity alongside process snapshots and service checks. Enable Docker monitoring to see when containers restarted, or add selected logs to investigate what changed.
 
-No cloud services. No subscriptions. No AI required. No telemetry. One Go binary with an embedded React dashboard and a pure-Go SQLite database.
+Run BlackBox on one homelab server or use [BlackBox Fleet](docs/FLEET.md) to compare multiple servers on a single dashboard. Each server keeps its own history in SQLite. The Go binary includes the web dashboard and works offline without a cloud account or subscription.
 
 [Linux beta downloads](https://github.com/bb82dabn/blackbox/releases) · [Installation](docs/INSTALL.md) · [Fleet setup](docs/FLEET.md)
 
