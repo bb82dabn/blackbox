@@ -90,6 +90,10 @@ test.describe.serial('BlackBox demo walkthrough', () => {
     const cpuCard = page.locator('a', { hasText: 'CPU utilization' }).first()
     await expect(cpuCard).toContainText('%')
     await expect(page.getByText('Storage mounts')).toBeVisible()
+    // Capture a recorded moment. The fixed demo stops generating samples after seeding.
+    await enterHistoricalDemo(page)
+    await expect(cpuCard).toContainText('%')
+    await expect(page.getByText('Storage mounts')).toBeVisible()
     await shot(page, 'overview', testInfo)
   })
 
