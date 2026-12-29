@@ -38,7 +38,7 @@ services:
     security_opt:
       - no-new-privileges:true
 
-  # Isolated synthetic demo environment: `docker compose --profile demo up -d`
+  # Isolated synthetic demo environment: `docker compose up -d blackbox-demo`
   # Open http://localhost:7071 and sign in with demo / demo-blackbox-123
   # (or BLACKBOX_DEMO_PASSWORD if set). Demo data lives in its own volume and
   # is never mixed with the production database.
