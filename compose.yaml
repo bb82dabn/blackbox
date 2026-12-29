@@ -1,0 +1,71 @@
+services:
+  blackbox:
+    build: .
+    image: blackbox:local
+    container_name: blackbox
+    restart: unless-stopped
+    ports:
+      # Bound to loopback by default. Put a TLS reverse proxy in front for remote access.
+      - "127.0.0.1:7070:7070"
+    environment:
+      BLACKBOX_DATA_DIR: /data
+      BLACKBOX_ADDR: 0.0.0.0:7070
+      BLACKBOX_BASE_URL: ${BLACKBOX_BASE_URL:-http://localhost:7070}
+      BLACKBOX_SESSION_SECURE: ${BLACKBOX_SESSION_SECURE:-false}
+      BLACKBOX_LOG_FORMAT: ${BLACKBOX_LOG_FORMAT:-json}
+      BLACKBOX_DOCKER_ENABLED: ${BLACKBOX_DOCKER_ENABLED:-true}
+      # Optional opt-in log ingestion (absolute paths inside the container):
+      BLACKBOX_LOG_PATHS: ${BLACKBOX_LOG_PATHS:-}
+      BLACKBOX_JOURNAL_ENABLED: ${BLACKBOX_JOURNAL_ENABLED:-false}
+      BLACKBOX_CHANGE_PATHS: ${BLACKBOX_CHANGE_PATHS:-}
+    volumes:
+      - blackbox_data:/data
+      # For full host process/filesystem visibility you can mount host /proc and
+      # /sys read-only and point BLACKBOX_ROOT at a prepared host root:
+      #  - /proc:/host/proc:ro
+      #  - /sys:/host/sys:ro
+      #  - /:/host/root:ro,rslave
+      # environment: BLACKBOX_ROOT=/host/root
+      # Optional Docker monitoring (read-only allowlisted Engine API GET calls only;
+      # the socket itself is root-equivalent, so only mount it if you want container
+      # observability. The dashboard never receives a Docker API proxy):
+      #  - /var/run/docker.sock:/var/run/docker.sock:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  # Isolated synthetic demo environment: `docker compose --profile demo up -d`
+  # Open http://localhost:7071 and sign in with demo / demo-blackbox-123
+  # (or BLACKBOX_DEMO_PASSWORD if set). Demo data lives in its own volume and
+  # is never mixed with the production database.
+  blackbox-demo:
+    profiles: ["demo"]
+    build: .
+    image: blackbox:local
+    container_name: blackbox-demo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7071:7070"
+    environment:
+      BLACKBOX_DATA_DIR: /data/demo
+      BLACKBOX_ADDR: 0.0.0.0:7070
+      BLACKBOX_BASE_URL: http://localhost:7071
+      BLACKBOX_DEMO: "true"
+      BLACKBOX_RECORDER_ENABLED: "false"
+    volumes:
+      - blackbox_demo_data:/data/demo
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  blackbox_data:
+  blackbox_demo_data:

@@ -1,0 +1,33 @@
+[Unit]
+Description=BlackBox Recorder (native Linux collector)
+Documentation=https://github.com/bb82dabn/blackbox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Non-root by default. Add the user to the `docker` group for container metrics.
+# For /proc/<pid>/io data or restricted process visibility, read the security
+# notes in docs/RECORDER.md before considering elevated privileges.
+User=blackbox-recorder
+Group=blackbox-recorder
+EnvironmentFile=/etc/blackbox-recorder.env
+Environment=BLACKBOX_RECORDER_DATA_DIR=/var/lib/blackbox-recorder
+ExecStart=/usr/local/bin/blackbox-recorder -data-dir /var/lib/blackbox-recorder
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/blackbox-recorder
+StateDirectory=blackbox-recorder
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

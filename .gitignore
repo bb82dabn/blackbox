@@ -1,0 +1,29 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+
+# Runtime data (database, secrets, setup token, backups)
+data/
+recorder-data/
+*.db
+*.db-wal
+*.db-shm
+*.db.lock
+
+# Build artifacts
+bin/
+frontend/dist/
+frontend/node_modules/
+frontend/test-results/
+frontend/playwright-report/
+internal/webui/dist/*
+!internal/webui/dist/.gitkeep
+coverage/
+*.test
+
+# Local toolchain cache (not part of the repository).
+.tools/
+
+# TypeScript incremental build info
+*.tsbuildinfo

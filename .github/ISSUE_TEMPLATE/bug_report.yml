@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a defect in BlackBox
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, tokens, invitation codes or raw sensitive logs. Redact before pasting."
+  - type: input
+    id: version
+    attributes:
+      label: BlackBox version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation
+      options: [Docker Compose, Native binary, Native recorder, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include steps to reproduce, expected behavior and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / diagnostics
+      description: Sanitized server logs (BLACKBOX_LOG_LEVEL=debug), browser console errors, screenshots.
+      render: shell
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Linux 6.x, amd64/arm64, Chrome 13x, etc."

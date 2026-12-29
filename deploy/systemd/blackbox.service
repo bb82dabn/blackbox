@@ -1,0 +1,35 @@
+[Unit]
+Description=BlackBox Core (server flight recorder)
+Documentation=https://github.com/bb82dabn/blackbox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=blackbox
+Group=blackbox
+EnvironmentFile=-/etc/blackbox/blackbox.env
+Environment=BLACKBOX_DATA_DIR=/var/lib/blackbox
+Environment=BLACKBOX_ADDR=127.0.0.1:7070
+Environment=BLACKBOX_BASE_URL=http://127.0.0.1:7070
+ExecStart=/usr/local/bin/blackbox serve
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+# Hardening (local core still needs write access only to its state directory)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/blackbox
+StateDirectory=blackbox
+
+[Install]
+WantedBy=multi-user.target

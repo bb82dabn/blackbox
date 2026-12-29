@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* #090C10 #10151C #151C25 #26303C #FF6B21 #FF983D #36D399 #FBBF24 #F05252 #60A5FA #F3F4F6 #94A3B8 */
+  --c-bg: 9 12 16;
+  --c-bg-2: 16 21 28;
+  --c-panel: 21 28 37;
+  --c-border: 38 48 60;
+  --c-brand: 255 107 33;
+  --c-brand-2: 255 152 61;
+  --c-healthy: 54 211 153;
+  --c-warn: 251 191 36;
+  --c-critical: 240 82 82;
+  --c-info: 96 165 250;
+  --c-fg: 243 244 246;
+  --c-muted: 148 163 184;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --c-bg: 244 246 250;
+  --c-bg-2: 255 255 255;
+  --c-panel: 255 255 255;
+  --c-border: 214 221 230;
+  --c-brand: 218 79 12;
+  --c-brand-2: 234 116 31;
+  --c-healthy: 5 122 85;
+  --c-warn: 146 64 14;
+  --c-critical: 185 28 28;
+  --c-info: 29 78 216;
+  --c-fg: 15 23 42;
+  --c-muted: 71 85 105;
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body { background: rgb(var(--c-bg)); color: rgb(var(--c-fg)); font-size: 13px; }
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--c-border)) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-border)); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+:focus-visible { outline: 2px solid rgb(var(--c-brand)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* uPlot theme integration */
+.uplot { font-family: 'JetBrains Mono', ui-monospace, monospace; color: rgb(var(--c-muted)); }
+.u-legend { font-size: 11px; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.num { font-variant-numeric: tabular-nums; }
