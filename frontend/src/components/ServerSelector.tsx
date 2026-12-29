@@ -32,11 +32,11 @@ export function ServerSelector() {
   const conn = host?.connectivity || 'pending'
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative min-w-0" ref={ref}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-8 max-w-[260px] items-center gap-2 rounded border border-border bg-bg-2 px-2.5 text-xs hover:border-brand/50"
+        className="flex h-8 w-full max-w-[260px] items-center gap-2 rounded border border-border bg-bg-2 px-2.5 text-xs hover:border-brand/50"
         aria-haspopup="listbox"
         aria-expanded={open}
       >

@@ -180,20 +180,21 @@ export function Layout() {
           <ServerSelector />
           <button
             type="button"
+            aria-label="Search servers, incidents, logs"
+            title="Search servers, incidents, logs"
             onClick={() => setCommandOpen(true)}
-            className="hidden h-8 flex-1 items-center gap-2 rounded border border-border bg-bg-2 px-2.5 text-left text-xs text-muted hover:border-brand/40 sm:flex sm:max-w-[300px]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded border border-border bg-bg-2 text-left text-xs text-muted hover:border-brand/40 sm:w-auto sm:px-2.5"
           >
-            <Search size={13} />
-            <span className="flex-1">Search servers, incidents, logs…</span>
-            <kbd className="mono rounded border border-border px-1 text-[10px]">⌘K</kbd>
+            <Search size={13} className="shrink-0" />
+            <span className="hidden sm:inline">Search<span className="hidden min-[1400px]:inline"> servers, incidents, logs…</span></span>
+            <kbd className="mono hidden rounded border border-border px-1 text-[10px] md:inline">⌘K</kbd>
           </button>
           <div className="flex-1" />
-          <div className="hidden items-center gap-2 xl:flex">
-            <TimeControls compact />
-          </div>
-          <div className="flex items-center gap-1.5 xl:hidden">
-            <button type="button" onClick={() => setCommandOpen(true)} className="inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-bg-2 text-muted hover:text-fg" aria-label="Search"><Search size={14} /></button>
-          </div>
+          {!nonLive && (
+            <div className="hidden items-center gap-2 xl:flex">
+              <TimeControls compact />
+            </div>
+          )}
           <NotificationCenter />
           <button
             type="button"
@@ -230,7 +231,7 @@ export function Layout() {
           )}
         </header>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-bg px-3 py-1.5 xl:hidden">
+        <div className={cn('flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-bg px-3 py-1.5', !nonLive && 'xl:hidden')}>
           <TimeControls compact />
         </div>
 

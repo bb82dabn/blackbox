@@ -67,6 +67,14 @@ jobs:
         env:
           BLACKBOX_E2E_PORT: "17072"
 
+      - name: Save tested dashboard screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-screenshots
+          path: docs/screenshots/*.png
+          retention-days: 3
+          if-no-files-found: error
+
   docker:
     name: Docker image build (no publish)
     runs-on: ubuntu-latest

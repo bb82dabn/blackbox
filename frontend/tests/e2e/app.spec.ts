@@ -5,9 +5,30 @@ import path from 'path'
 const SHOTS = path.resolve(process.cwd(), '../docs/screenshots')
 fs.mkdirSync(SHOTS, { recursive: true })
 
+async function checkToolbar(page: Page) {
+  const header = page.locator('header').filter({ has: page.locator('button[aria-label="Search servers, incidents, logs"]') })
+  await expect(header).toBeVisible()
+  await expect(header.locator('button[aria-label^="Search"]:visible')).toHaveCount(1)
+  const overflow = await header.evaluate(el => {
+    const bounds = el.getBoundingClientRect()
+    return Array.from(el.querySelectorAll('button[aria-label^="Search"], button[aria-label^="Search"] span, select'))
+      .filter(node => {
+        const r = node.getBoundingClientRect()
+        return r.width && (r.y < bounds.y || r.bottom > bounds.bottom || r.left < bounds.left || r.right > bounds.right)
+      }).map(node => node.tagName)
+  })
+  expect(overflow).toEqual([])
+}
+
 async function shot(page: Page, name: string, testInfo: any) {
   if (testInfo.project.name !== 'desktop') return
-  await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: false })
+  await checkToolbar(page)
+  await page.screenshot({
+    path: path.join(SHOTS, `${name}.png`),
+    animations: 'disabled',
+    mask: name === 'settings-fleet' ? [page.locator('span.mono.break-all').filter({ hasText: 'bbinv_' })] : [],
+    maskColor: '#334155',
+  })
 }
 
 async function login(page: Page) {
@@ -145,6 +166,7 @@ test.describe.serial('BlackBox demo walkthrough', () => {
     test.setTimeout(90_000)
     await login(page)
     await enterHistoricalDemo(page)
+    await checkToolbar(page)
     const vp = page.viewportSize()
     const narrow = !!vp && vp.width < 1024
     const nav = async (name: string, heading: string | RegExp) => {
