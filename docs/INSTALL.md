@@ -24,13 +24,15 @@ use and removed on completion.
 ### Container limitations
 
 The default container runs non-root with a read-only root filesystem, all
-capabilities dropped and `no-new-privileges`. Linux `/proc` inside the container
-provides host kernel CPU/memory/load/disk totals, but process visibility and
-host filesystem mounts are namespaced. For full host coverage either:
+capabilities dropped and `no-new-privileges`. Some kernel counters can reflect the host, but the
+process list and filesystem mounts reflect the container's view. Host networking
+only changes network visibility.
 
-- run the native recorder on the host (recommended), or
-- use the advanced host mounts documented in `compose.yaml` comments, or
-- run with `network_mode: host` if you understand the exposure tradeoff.
+For host process and filesystem monitoring, run the [native recorder](RECORDER.md)
+on Linux with access to the resources you need. If using advanced bind mounts,
+the recorder resolves `proc` and `sys` under `BLACKBOX_ROOT`. Check that both
+exist under that same prefix. Compare a known host process and disk mount
+against the dashboard before relying on recorded history.
 
 The Docker socket is **not** mounted by default. To monitor containers, mount
 `/var/run/docker.sock:/var/run/docker.sock:ro` and understand that the socket is

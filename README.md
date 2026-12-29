@@ -7,6 +7,8 @@ BlackBox is a self-hosted, local-first **server flight recorder**. It continuous
 
 No cloud services. No subscriptions. No AI required. No telemetry. One Go binary with an embedded React dashboard and a pure-Go SQLite database.
 
+[Linux beta downloads](https://github.com/bb82dabn/blackbox/releases) · [Installation](docs/INSTALL.md) · [Fleet setup](docs/FLEET.md)
+
 ![BlackBox Overview](docs/screenshots/overview.png)
 
 ## Why BlackBox?
@@ -16,7 +18,7 @@ No cloud services. No subscriptions. No AI required. No telemetry. One Go binary
 - **Answer real questions.** What was consuming the most memory at 2:17 AM yesterday? What filled the disk? Why did this container restart? What changed before the site went down? Has this happened before? When did it start?
 - **Honest history.** It never fabricates process activity between snapshots. Unavailable metrics and recording gaps are shown explicitly, with sampling resolution and nearest-sample timestamps. Top-N process snapshots use boot ID + PID + start ticks to survive PID reuse; command lines and environments are not collected.
 - **Fleet when you need it.** Existing standalone installations can optionally pair with one master without reinstalling or wiping history. Members keep their own database, logins, alert rules and Time Machine, initiate outbound HTTPS only, and share selected categories. Invitations are single-use and expire in 10 minutes; credentials are revocable/rotatable; pause excludes intervals from replay; backfill never re-uploads excluded categories. The master serves history from its own store even when members are offline.
-- **Designed for low-power servers.** Pure-Go recorder binary for AMD64/ARM64 with no Python/Node runtime, bounded persistent local buffer, and automatic downsampling/retention with a storage ceiling so BlackBox never fills the disk it monitors.
+- **Designed for low-power servers.** Pure-Go recorder binary for AMD64/ARM64 with no Python/Node runtime, bounded persistent local buffer, and automatic downsampling/retention with a configurable cleanup threshold. Cleanup runs periodically. Leave free space for new samples and backups.
 
 ## Screenshots
 
@@ -47,6 +49,8 @@ git clone https://github.com/bb82dabn/blackbox.git
 cd blackbox
 docker compose up -d
 ```
+
+**Monitoring the host:** Compose runs the dashboard and recorder inside a container. Its process list and filesystem view are limited to what the container can see. For host-level recording, [install the native Linux recorder](docs/RECORDER.md). Docker container monitoring requires separate [socket configuration](docs/INSTALL.md#container-limitations).
 
 Open **http://localhost:7070** (bound to loopback by default). On first startup BlackBox generates a one-time setup token, prints it to the container log and writes it to `/data/setup.token`:
 
@@ -116,7 +120,7 @@ Report vulnerabilities privately — see [SECURITY.md](SECURITY.md).
 
 ## Configuration reference
 
-Environment variables are documented in [`.env.example`](.env.example). Key settings:
+See [the configuration defaults](internal/config/config.go) and [Compose settings](compose.yaml).
 
 | Variable | Default | Purpose |
 |---|---|---|

@@ -80,3 +80,6 @@ jobs:
           push: false
           platforms: linux/amd64
           tags: blackbox:ci
+          load: true
+      - name: Test a live Fleet master and three members
+        run: python3 scripts/fleet_smoke.py

@@ -3,9 +3,9 @@
 All notable changes to BlackBox are documented in this file. Format loosely
 follows Keep a Changelog; versions follow semantic versioning once released.
 
-## [Unreleased] — 0.1.0
+## [0.1.0-beta.1] — 2026-12-29
 
-Initial release candidate.
+First public beta.
 
 ### Added
 

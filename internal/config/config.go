@@ -102,7 +102,7 @@ func Load() Config {
 		MasterTokenFile:   env("BLACKBOX_MASTER_TOKEN_FILE", ""),
 		Role:              "serve",
 		Demo:              envBool("BLACKBOX_DEMO", false),
-		Version:           "0.1.0",
+		Version:           "0.1.0-beta.1",
 		RawRetention:      7 * 24 * time.Hour,
 		OneMinRetention:   30 * 24 * time.Hour,
 		FifteenRetention:  180 * 24 * time.Hour,
