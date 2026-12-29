@@ -20,15 +20,25 @@ No cloud services. No subscriptions. No AI required. No telemetry. One Go binary
 
 ## Screenshots
 
-| Time Machine | Incident evidence & causes |
-|---|---|
-| ![Time Machine](docs/screenshots/time-machine.png) | ![Incident detail](docs/screenshots/incident-detail.png) |
+[Open the full screenshot gallery](docs/screenshots/) · Select any image to view it at full size.
 
-| Storage explorer | Fleet dashboard |
+| Time Machine | Investigation summary |
 |---|---|
-| ![Storage](docs/screenshots/storage.png) | ![Fleet](docs/screenshots/fleet.png) |
+| ![Time Machine showing synchronized server metrics](docs/screenshots/time-machine.png) | ![Investigation summary for a selected time range](docs/screenshots/time-machine-investigate.png) |
 
-*Screenshots captured from the isolated synthetic demo environment by the Playwright E2E suite.*
+| Incident evidence and causes | Storage explorer |
+|---|---|
+| ![Incident details with supporting evidence](docs/screenshots/incident-detail.png) | ![Filesystem usage and storage growth](docs/screenshots/storage.png) |
+
+| Fleet dashboard | Fleet settings |
+|---|---|
+| ![Fleet health and combined incident feed](docs/screenshots/fleet.png) | ![Creating a test invitation on the Fleet master](docs/screenshots/settings-fleet.png) |
+
+### First launch after setup
+
+![Live dashboard after completing the setup wizard](docs/screenshots/setup-complete.png)
+
+*Playwright captured these views in isolated tests. The first-launch view uses a fresh installation. The other views use synthetic demo data.*
 
 ## Quick installation
 
