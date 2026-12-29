@@ -44,6 +44,8 @@ No cloud services. No subscriptions. No AI required. No telemetry. One Go binary
 
 ## Quick installation
 
+[Try the demo with synthetic data](#isolated-demo-synthetic-data-only) or install the regular server below.
+
 ```bash
 git clone https://github.com/bb82dabn/blackbox.git
 cd blackbox
@@ -62,10 +64,15 @@ Use the token in the 8-step setup wizard: create the administrator account, name
 
 ### Isolated demo (synthetic data only)
 
+To try BlackBox without starting the regular server, clone the repository and run this command from its root. Skip the regular installation steps above.
+
 ```bash
-docker compose --profile demo up -d
-# http://localhost:7071 — sign in as demo / demo-blackbox-123
+docker compose up -d blackbox-demo
 ```
+
+Open [the local demo](http://localhost:7071) and sign in with `demo` / `demo-blackbox-123` (default credentials). The recorder is disabled. Open Time Machine and select a time range around a spike to investigate it.
+
+To stop just the demo and keep its data, run `docker compose stop blackbox-demo`.
 
 The demo runs in a separate volume/data directory with an explicitly labeled synthetic dataset (10 historical scenarios) and refuses to seed a database containing real hosts. It is never enabled in normal installations.
 
