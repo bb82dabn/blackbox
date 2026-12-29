@@ -36,14 +36,15 @@ export function ServerSelector() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-8 w-full max-w-[260px] items-center gap-2 rounded border border-border bg-bg-2 px-2.5 text-xs hover:border-brand/50"
+        className="flex h-8 w-full max-w-[280px] min-[1600px]:max-w-[380px] items-center gap-2 rounded border border-border bg-bg-2 px-2.5 text-xs hover:border-brand/50"
+        title={host ? host.display_name || host.hostname : 'No server'}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <StatusDot status={conn} />
         <ServerIcon size={13} className="text-muted shrink-0" />
         <span className="truncate font-medium text-fg">{host ? host.display_name || host.hostname : 'No server'}</span>
-        {host?.group_name && <span className="hidden truncate text-[10px] text-muted sm:inline">/ {host.group_name}</span>}
+        {host?.group_name && <span className="hidden max-w-[80px] shrink-0 truncate text-[10px] text-muted min-[1600px]:inline">/ {host.group_name}</span>}
         <ChevronDown size={13} className="text-muted" />
       </button>
       {open && (

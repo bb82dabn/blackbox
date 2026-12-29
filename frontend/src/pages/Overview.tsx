@@ -110,7 +110,7 @@ export function OverviewPage() {
     : `Paused — ${mode}`
 
   const metricCards: {
-    key: string; label: string; value: string; unit?: string; metric?: string; current: number; avg: number; prev: number; peak: number; spark: number[]; warn?: number; crit?: number; to: string; sub?: string; unavailable?: string; icon: any
+    key: string; label: string; value: string; secondary?: string; unit?: string; metric?: string; current: number; avg: number; prev: number; peak: number; spark: number[]; warn?: number; crit?: number; to: string; sub?: string; unavailable?: string; icon: any
   }[] = [
     {
       key: 'cpu', label: 'CPU utilization', value: sample ? formatPct(cpu) : '—', metric: 'cpu_pct', current: curVal('cpu_pct', cpu),
@@ -134,12 +134,12 @@ export function OverviewPage() {
       sub: sample ? `${formatBytes(sample.disk_free_bytes)} free on root filesystem` : undefined,
     },
     {
-      key: 'diskio', label: 'Disk I/O', value: sample ? `${formatBps(sample.disk_write_bps)} write · ${formatBps(sample.disk_read_bps)} read` : '—', metric: 'disk_write_bps',
+      key: 'diskio', label: 'Disk I/O', value: sample ? `${formatBps(sample.disk_write_bps)} write` : '—', secondary: sample ? `${formatBps(sample.disk_read_bps)} read` : undefined, metric: 'disk_write_bps',
       current: curVal('disk_write_bps', sample?.disk_write_bps ?? 0), ...pick('disk_write_bps', miniavg), to: '/time-machine?metric=disk_io', icon: Gauge,
       sub: sample ? `${sample.disk_iops.toFixed(0)} IOPS · ${sample.disk_latency_ms.toFixed(2)}ms latency · IO pressure ${sample.pressure_io.toFixed(1)}` : undefined,
     },
     {
-      key: 'net', label: 'Network throughput', value: sample ? `${formatBps(netRx)} in · ${formatBps(netTx)} out` : '—', metric: 'net_rx_bps', current: curVal('net_rx_bps', netRx),
+      key: 'net', label: 'Network throughput', value: sample ? `${formatBps(netRx)} in` : '—', secondary: sample ? `${formatBps(netTx)} out` : undefined, metric: 'net_rx_bps', current: curVal('net_rx_bps', netRx),
       ...pick('net_rx_bps', miniavg), to: '/network', icon: Network,
       sub: sample ? `${sample.conntrack || 0} conntrack entries` : undefined,
     },
@@ -250,7 +250,7 @@ export function OverviewPage() {
                       <Icon size={12} /> {m.label}
                       <ArrowUpRight size={11} className="opacity-0 transition-opacity group-hover:opacity-100" />
                     </div>
-                    <div className={cn('mt-1.5 truncate text-[17px] font-semibold tracking-tight mono', tone)}>{m.unavailable ? <span className="text-sm text-muted">{m.value}</span> : m.value}</div>
+                    <div className={cn('mt-1.5 font-semibold tracking-tight mono', m.secondary ? 'text-[15px] leading-5' : 'text-[17px]', tone)}>{m.unavailable ? <span className="text-sm text-muted">{m.value}</span> : m.value}{m.secondary && <div>{m.secondary}</div>}</div>
                     {m.sub && <div className="mt-0.5 text-[11px] text-muted">{m.sub}</div>}
                   </div>
                   <div className="shrink-0 pt-1">

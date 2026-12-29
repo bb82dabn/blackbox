@@ -23,6 +23,13 @@ async function checkToolbar(page: Page) {
 async function shot(page: Page, name: string, testInfo: any) {
   if (testInfo.project.name !== 'desktop') return
   await checkToolbar(page)
+  if (name === 'overview') {
+    for (const selector of ['header button[aria-haspopup="listbox"] span.font-medium', 'header button[aria-haspopup="menu"] span', 'a[title="Investigate Disk I/O"] .mono', 'a[title="Investigate Network throughput"] .mono']) {
+      const label = page.locator(selector).first()
+      await expect(label).toBeVisible()
+      expect(await label.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    }
+  }
   await page.screenshot({
     path: path.join(SHOTS, `${name}.png`),
     animations: 'disabled',

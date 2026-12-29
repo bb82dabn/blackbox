@@ -186,8 +186,8 @@ export function Layout() {
             className="flex h-8 w-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded border border-border bg-bg-2 text-left text-xs text-muted hover:border-brand/40 sm:w-auto sm:px-2.5"
           >
             <Search size={13} className="shrink-0" />
-            <span className="hidden sm:inline">Search<span className="hidden min-[1400px]:inline"> servers, incidents, logs…</span></span>
-            <kbd className="mono hidden rounded border border-border px-1 text-[10px] md:inline">⌘K</kbd>
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="mono hidden rounded border border-border px-1 text-[10px] md:inline">{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
           <div className="flex-1" />
           {!nonLive && (
@@ -211,11 +211,12 @@ export function Layout() {
                 type="button"
                 onClick={() => setUserMenu((v) => !v)}
                 className="inline-flex h-8 items-center gap-1.5 rounded border border-border bg-bg-2 px-2 text-xs text-fg hover:border-brand/50"
+                aria-label={user?.display_name || user?.username || 'Account'}
                 aria-haspopup="menu"
                 aria-expanded={userMenu}
               >
                 <UserIcon size={13} className="text-muted" />
-                <span className="hidden max-w-[110px] truncate sm:inline">{user?.display_name || user?.username || 'account'}</span>
+                <span className="hidden max-w-[160px] truncate md:inline">{user?.display_name || user?.username || 'account'}</span>
               </button>
               {userMenu && (
                 <div className="absolute right-0 z-40 mt-1 w-52 rounded-lg border border-border bg-panel p-1 shadow-2xl" role="menu">
